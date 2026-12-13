@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ingrediently — Pustaka Bahan Aktif Skincare</title>
+<meta name="description" content="Pustaka bahan aktif skincare: mekanisme kerja, manfaat, efek samping, dan tips pemakaian." />
+<meta name="theme-color" content="#6f7f5a" />
+<style>
+:root{
+  --primary:#6f7f5a; --primary-dark:#4f5d3f; --cream:#f7f4ed; --white:#fff;
+  --dark:#252b21; --muted:#6b7265; --line:#e4e0d5;
+  --low:#4c8c4a; --mid:#c98a1c; --high:#c2453a;
+  --shadow:0 10px 30px rgba(44,51,39,.08);
+  --serif:Georgia,'Times New Roman',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--dark);line-height:1.65;overflow-x:hidden}
+.container{width:min(1150px,92%);margin:0 auto}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* ===== NAVBAR ===== */
+.navbar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;gap:18px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{height:48px;width:auto;object-fit:contain}
+.brand-text{display:flex;flex-direction:column;line-height:1.2}
+.brand-text strong{font-family:var(--serif);font-size:1.22rem;letter-spacing:.4px}
+.brand-text small{color:var(--muted);font-size:.68rem;letter-spacing:1.2px;text-transform:uppercase}
+.campus{margin-left:auto;max-width:340px;padding-left:16px;border-left:1px solid var(--line);font-size:.73rem;color:var(--muted);line-height:1.5}
+.campus strong{display:block;color:var(--dark);font-size:.76rem;letter-spacing:.3px;margin-bottom:2px}
+
+/* ===== HERO ===== */
+.hero{padding:64px 0 44px;text-align:center}
+.hero span.kicker{display:inline-block;font-size:.7rem;letter-spacing:2.4px;text-transform:uppercase;color:var(--primary);border:1px solid var(--line);background:var(--white);padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-family:var(--serif);font-size:clamp(1.9rem,4.4vw,3rem);font-weight:400;line-height:1.22;letter-spacing:-.3px}
+.hero h1 em{font-style:italic;color:var(--primary)}
+.hero p{max-width:620px;margin:16px auto 0;color:var(--muted);font-size:.97rem}
+
+/* ===== TOOLBAR ===== */
+.toolbar{display:flex;flex-direction:column;gap:16px;margin-bottom:26px}
+.search-wrap{position:relative}
+.search-wrap input{width:100%;padding:15px 18px 15px 46px;border:1px solid var(--line);border-radius:14px;background:var(--white);font-size:.94rem;color:var(--dark);outline:none;transition:.2s}
+.search-wrap input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(111,127,90,.12)}
+.search-wrap svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2}
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.filter-btn{border:1px solid var(--line);background:var(--white);color:var(--muted);padding:8px 16px;border-radius:999px;font-size:.82rem;cursor:pointer;transition:.2s}
+.filter-btn:hover{border-color:var(--primary);color:var(--primary-dark)}
+.filter-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+
+/* ===== GRID ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:18px;padding-bottom:64px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;cursor:pointer;transition:.25s;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--primary);transform:scaleX(0);transform-origin:left;transition:.3s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#d6d1c2}
+.card:hover::after{transform:scaleX(1)}
+.card h3{font-family:var(--serif);font-size:1.15rem;font-weight:400;margin-bottom:4px}
+.card .sub{font-size:.72rem;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.card p{font-size:.87rem;color:var(--muted);margin-bottom:14px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:.68rem;letter-spacing:.4px;background:var(--cream);border:1px solid var(--line);color:var(--muted);padding:3px 9px;border-radius:999px}
+.level{display:inline-flex;align-items:center;gap:6px;font-size:.7rem;color:var(--muted);margin-top:14px}
+.dot{width:8px;height:8px;border-radius:50%}
+.dot.rendah{background:var(--low)} .dot.sedang{background:var(--mid)} .dot.tinggi{background:var(--high)}
+.empty{display:none;text-align:center;padding:70px 0 90px;color:var(--muted)}
+.empty h3{font-family:var(--serif);font-weight:400;font-size:1.3rem;color:var(--dark);margin-bottom:8px}
+
+/* ===== MODAL ===== */
+.modal{position:fixed;inset:0;background:rgba(37,43,33,.45);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;z-index:80}
+.modal.open{display:flex}
+.modal-box{background:var(--white);border-radius:20px;max-width:560px;width:100%;max-height:86vh;overflow-y:auto;padding:30px;position:relative}
+.modal-box h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin-bottom:4px}
+.modal-box .sub{font-size:.72rem;letter-spacing:.9px;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.modal-box h4{font-size:.72rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--primary);margin:18px 0 6px}
+.modal-box p{font-size:.9rem;color:#3d4438}
+.modal-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--cream);cursor:pointer;font-size:1rem;color:var(--muted)}
+
+/* ===== FOOTER ===== */
+.footer{background:#f2efe6;border-top:1px solid var(--line);padding:56px 0 26px;margin-top:20px}
+.foot-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:38px;padding-bottom:36px}
+.foot-brand img{height:54px;margin-bottom:16px}
+.foot-brand .fb-name{font-family:var(--serif);font-size:1.35rem;letter-spacing:.3px}
+.foot-brand .fb-name em{font-style:italic;color:var(--primary)}
+.foot-brand p{font-size:.86rem;color:var(--muted);margin-top:10px;max-width:300px}
+.socials{display:flex;gap:9px;margin-top:18px}
+.socials a{width:38px;height:38px;border-radius:50%;background:var(--white);border:1px solid var(--line);display:grid;place-items:center;font-size:.66rem;letter-spacing:.5px;color:var(--primary-dark);transition:.2s}
+.socials a:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.foot-col h5{font-size:.7rem;letter-spacing:1.8px;text-transform:uppercase;color:var(--dark);margin-bottom:16px}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.foot-col a,.foot-col button{background:none;border:none;font:inherit;font-size:.87rem;color:var(--muted);cursor:pointer;text-align:left;transition:.2s;padding:0}
+.foot-col a:hover,.foot-col button:hover{color:var(--primary-dark)}
+.foot-bottom{border-top:1px solid var(--line);padding-top:26px;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+.foot-addr{font-size:.86rem;color:var(--muted);max-width:560px}
+.foot-addr strong{display:block;color:var(--dark);font-size:.95rem;margin-bottom:6px;letter-spacing:.2px}
+.foot-addr a{color:var(--primary-dark)}
+.foot-legal{display:flex;flex-direction:column;gap:8px;font-size:.86rem;color:var(--muted);text-align:right}
+.foot-legal a:hover{color:var(--primary-dark)}
+.copy{margin-top:26px;font-size:.76rem;color:#8b9184;letter-spacing:.2px}
+
+/* ===== CHATBOT ===== */
+.chat-toggle{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#3fb56b;border:none;cursor:pointer;box-shadow:0 10px 24px rgba(63,181,107,.4);display:grid;place-items:center;z-index:90;transition:.25s}
+.chat-toggle:hover{transform:scale(1.06)}
+.chat-toggle svg{width:28px;height:28px;fill:#fff}
+.chat-panel{position:fixed;right:22px;bottom:92px;width:340px;max-width:calc(100vw - 44px);height:480px;max-height:calc(100vh - 130px);background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(44,51,39,.18);display:none;flex-direction:column;overflow:hidden;z-index:90}
+.chat-panel.open{display:flex}
+.chat-head{background:var(--primary);color:#fff;padding:14px 18px}
+.chat-head strong{display:block;font-size:.95rem;font-weight:600}
+.chat-head span{font-size:.72rem;opacity:.85}
+.chat-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#fbfaf6}
+.msg{max-width:82%;padding:10px 14px;border-radius:14px;font-size:.85rem;line-height:1.5}
+.msg.bot{background:var(--white);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.user{background:var(--primary);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px;background:#fbfaf6}
+.chip{font-size:.72rem;border:1px solid var(--line);background:var(--white);color:var(--primary-dark);padding:6px 11px;border-radius:999px;cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--primary)}
+.chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--white)}
+.chat-input input{flex:1;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:.85rem;outline:none}
+.chat-input input:focus{border-color:var(--primary)}
+.chat-input button{width:40px;height:40px;border-radius:50%;border:none;background:var(--primary);color:#fff;cursor:pointer;font-size:1rem}
+
+@media(max-width:860px){
+  .campus{margin-left:0;border-left:none;padding-left:0;max-width:100%}
+  .foot-top{grid-template-columns:1fr 1fr;gap:30px}
+  .foot-bottom{flex-direction:column}
+  .foot-legal{text-align:left}
+}
+@media(max-width:520px){
+  .foot-top{grid-template-columns:1fr}
+  .brand-logo{height:40px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <div class="container nav-inner">
+  <a class="brand" href="#">
+  <img class="brand-logo" src="logo-wdh.jpg.jpeg" alt="Logo Institut Kesehatan Widya Dharma Husada"
+  onerror="this.style.display='none'">
+  <span class="brand-text">
+  <strong>Ingrediently</strong>
+  <small>Pustaka Bahan Aktif</small>
+  </span>
+  </a>
+  <div class="campus">
+  <strong>Institut Kesehatan Widya Dharma Husada</strong>
+  Jl. Pajajaran No. 1, Pamulang Barat, Kec. Pamulang,
+  Kota Tangerang Selatan, Banten 15417
+  </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero container">
+  <span class="kicker">Dirangkum dengan tenang, dipakai dengan sadar</span>
+  <h1>Kulit yang mengerti dirinya,<br>lahir dari <em>pemahaman</em>—bukan tren.</h1>
+  <p>Setiap bahan aktif punya cerita, kadar, dan batasnya. Telusuri mekanisme kerja,
+  manfaat, hingga efek sampingnya sebelum ia menyentuh kulit Anda.</p>
+</section>
+
+<!-- ================= KONTEN ================= -->
+<main class="container">
+  <div class="toolbar">
+  <div class="search-wrap">
+  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+  <input id="searchInput" type="text" placeholder="Cari bahan aktif, misalnya niacinamide atau retinol…" autocomplete="off">
+  </div>
+  <div class="filters" id="filterBtns"></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="empty" id="emptyState">
+  <h3>Belum ada yang cocok</h3>
+  <p>Coba kata kunci lain, atau jelajahi seluruh pustaka.</p>
+  </div>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container">
+
+  <div class="foot-top">
+  <div class="foot-brand">
+  <img src="logo-wdh.jpg.jpeg" alt="Logo Institut Kesehatan Widya Dharma Husada"
+  onerror="this.style.display='none'">
+  <div class="fb-name">Ingredient<em>ly</em></div>
+  <p>Pustaka bahan aktif yang jujur—tanpa janji berlebihan.
+  Dirangkum untuk kulit Indonesia, dari laboratorium ke rutinitas harian.</p>
+  <div class="socials">
+  <a href="#" aria-label="Instagram">IG</a>
+  <a href="#" aria-label="TikTok">TT</a>
+  <a href="#" aria-label="YouTube">YT</a>
+  <a href="#" aria-label="Facebook">FB</a>
+  </div>
+  </div>
+
+  <div class="foot-col">
+  <h5>Jelajahi</h5>
+  <ul>
+  <li><button class="foot-filter" data-filter="Semua">Semua bahan</button></li>
+  <li><button class="foot-filter" data-filter="Jerawat">Untuk jerawat</button></li>
+  <li><button class="foot-filter" data-filter="Mencerahkan">Untuk mencerahkan</button></li>
+  <li><button class="foot-filter" data-filter="Anti-aging">Untuk anti-aging</button></li>
+  <li><button class="foot-filter" data-filter="Sensitif">Untuk kulit sensitif</button></li>
+  </ul>
+  </div>
+
+  <div class="foot-col">
+  <h5>Panduan</h5>
+  <ul>
+  <li><a href="#">Urutan pemakaian</a></li>
+  <li><a href="#">Kandungan yang tak cocok</a></li>
+  <li><a href="#">Membaca label produk</a></li>
+  <li><a href="#">Mulai dari nol</a></li>
+  </ul>
+  </div>
+
+  <div class="foot-col">
+  <h5>Tentang</h5>
+  <ul>
+  <li><a href="#">Tentang kami</a></li>
+  <li><a href="#">Kampus kami</a></li>
+  <li><a href="#">Sumber referensi</a></li>
+  <li><a href="#">Kontak</a></li>
+  </ul>
+  </div>
+  </div>
+
+  <div class="foot-bottom">
+  <div class="foot-addr">
+  <strong>Ingrediently · Institut Kesehatan Widya Dharma Husada</strong>
+  Jl. Pajajaran No. 1, Pamulang Barat, Kec. Pamulang,
+  Kota Tangerang Selatan, Banten 15417, Indonesia<br>
+  <a href="mailto:halo@ingrediently.id">halo@ingrediently.id</a>
+  <div style="font-size:.76rem;margin-top:10px;color:#8b9184">
+  Catatan arsip: sebagian dokumen lama mencantumkan Jl. Surya Kencana No. 1, Pamulang.
+  </div>
+  </div>
+  <div class="foot-legal">
+  <a href="#">Tentang Kami</a>
+  <a href="#">Syarat &amp; Ketentuan</a>
+  <a href="#">Kebijakan Privasi</a>
+  </div>
+  </div>
+
+  <div class="copy">© 2026 Ingrediently · Institut Kesehatan Widya Dharma Husada. Seluruh hak cipta dilindungi.</div>
+  </div>
+</footer>
+
+<!-- ================= MODAL DETAIL ================= -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+  <button class="modal-close" id="modalClose" aria-label="Tutup">✕</button>
+  <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- ================= CHATBOT ================= -->
+<button class="chat-toggle" id="chatToggle" aria-label="Buka asisten">
+  <svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
+</button>
+
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+  <strong>Asisten Ingrediently</strong>
+  <span>Tanya apa saja soal bahan aktif</span>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chips" id="chatChips"></div>
+  <div class="chat-input">
+  <input id="chatInput" type="text" placeholder="Tulis pertanyaan…" autocomplete="off">
+  <button id="chatSend" aria-label="Kirim">➤</button>
+  </div>
+</div>
+
+<script>
+/* ================= DATA ================= */
+const dataBahan = [
+  { nama:"Niacinamide", sub:"Vitamin B3", kategori:["Mencerahkan","Jerawat"],
+  level:"Rendah", ringkas:"Menyeimbangkan minyak dan menenangkan kemerahan.",
+  mekanisme:"Meningkatkan sintesis ceramide, menekan transfer melanin ke permukaan kulit, serta mengurangi produksi sebum.",
+    manfaat:"Menyamarkan bekas jerawat, memperkuat skin barrier, meredakan kemerahan.",
+  efek:"Rasa hangat atau kemerahan ringan pada kadar tinggi (>10%).",
+  tips:"Mulai dari 2–5%. Aman dipadukan dengan hampir semua bahan, termasuk retinol." },
+
+  { nama:"Retinol", sub:"Vitamin A", kategori:["Anti-aging"],
+  level:"Tinggi", ringkas:"Standar emas regenerasi kulit malam hari.",
+  mekanisme:"Mengikat reseptor retinoid, mempercepat pergantian sel, dan merangsang produksi kolagen.",
+  manfaat:"Menipiskan garis halus, meratakan tekstur, menyamarkan pori.",
+  efek:"Purging, kering, mengelupas, sensitif terhadap matahari.",
+  tips:"Pakai malam hari, mulai 2× seminggu, selalu diakhiri sunscreen pagi." },
+
+  { nama:"Salicylic Acid", sub:"BHA", kategori:["Jerawat","Eksfoliasi"],
+    level:"Sedang", ringkas:"Eksfoliator larut minyak untuk pori tersumbat.",
+  mekanisme:"Bersifat lipofilik sehingga masuk ke pori, melarutkan sebum dan sel kulit mati.",
+  manfaat:"Mengurangi komedo, jerawat meradang, dan kilap berlebih.",
+  efek:"Kering dan perih bila terlalu sering; jangan digabung dengan retinoid dosis penuh.",
+  tips:"Kadar 0,5–2%. Cukup 2–3× seminggu, hindari area mata." },
+
+  { nama:"Glycolic Acid", sub:"AHA", kategori:["Eksfoliasi","Mencerahkan"],
+  level:"Sedang", ringkas:"AHA molekul terkecil, eksfoliasi permukaan.",
+  mekanisme:"Melarutkan ikatan sel kulit mati di lapisan teratas sehingga kulit tampak lebih halus.",
+  manfaat:"Mencerahkan, meratakan warna, memudarkan bercak.",
+  efek:"Sensasi perih, iritasi, dan fotosensitivitas.",
+  tips:"Mulai 5%, pakai malam, wajib sunscreen pagi." },
+
+  { nama:"Vitamin C", sub:"Ascorbic Acid", kategori:["Mencerahkan","Anti-aging"],
+  level:"Sedang", ringkas:"Antioksidan pagi untuk kulit kusam.",
+  mekanisme:"Menetralkan radikal bebas dan menghambat enzim tirosinase dalam pembentukan melanin.",
+  manfaat:"Mencerahkan, menyamarkan noda, mendukung produksi kolagen.",
+  efek:"Cenderung mengiritasi pada kadar tinggi; mudah teroksidasi.",
+  tips:"Kadar 10–20%, pagi hari sebelum sunscreen. Simpan di tempat gelap dan sejuk." },
+
+  { nama:"Hyaluronic Acid", sub:"Humektan", kategori:["Hidrasi"],
+  level:"Rendah", ringkas:"Menarik air untuk kulit yang terasa kenyal.",
+  mekanisme:"Mengikat molekul air hingga ratusan kali bobotnya di lapisan atas kulit.",
+  manfaat:"Melembapkan, mengencangkan tampilan, meredakan tekstur kering.",
+  efek:"Hampir tidak ada; dapat terasa lengket bila berlebihan.",
+  tips:"Aplikasikan pada kulit sedikit lembap, lalu kunci dengan pelembap." },
+
+  { nama:"Azelaic Acid", sub:"Asam dikarboksilat", kategori:["Jerawat","Mencerahkan"],
+  level:"Rendah", ringkas:"Pilihan lembut untuk jerawat dan bekasnya.",
+  mekanisme:"Antibakteri terhadap C. acnes sekaligus menghambat melanin berlebih.",
+  manfaat:"Meredakan jerawat ringan, rosacea, dan bekas kemerahan.",
+  efek:"Gatal atau kesemutan singkat setelah pemakaian.",
+  tips:"Kadar 10–20%, bisa pagi dan malam, aman untuk kulit sensitif." },
+
+  { nama:"Benzoyl Peroxide", sub:"Antibakteri", kategori:["Jerawat"],
+  level:"Tinggi", ringkas:"Cepat meredakan jerawat meradang.",
+  mekanisme:"Melepaskan oksigen aktif yang membunuh bakteri penyebab jerawat.",
+  manfaat:"Mengecilkan jerawat aktif dalam beberapa hari.",
+  efek:"Kering, mengelupas, memutihkan kain; jangan digabung retinol.",
+  tips:"Kadar 2,5–5% sudah cukup. Pakai sebagai spot treatment." },
+
+  { nama:"Ceramide", sub:"Lipid barrier", kategori:["Hidrasi","Sensitif"],
+  level:"Rendah", ringkas:"Semen perekat yang menjaga barrier kulit.",
+  mekanisme:"Melengkapi lipid alami di antara sel kulit sehingga kelembapan tidak mudah hilang.",
+  manfaat:"Memperbaiki kulit kering, sensitif, dan pasca-iritasi.",
+  efek:"Sangat jarang; risiko iritasi minimal.",
+  tips:"Cocok dipakai bersama retinol atau eksfoliator untuk meredam efek samping." },
+
+  { nama:"Tranexamic Acid", sub:"Asam traneksamat", kategori:["Mencerahkan"],
+  level:"Rendah", ringkas:"Fokus pada melasma dan bekas gelap.",
+  mekanisme:"Menghambat jalur plasmin yang memicu aktivitas melanosit berlebih.",
+  manfaat:"Menyamarkan melasma, bekas jerawat kehitaman, dan warna tidak merata.",
+  efek:"Umumnya ringan; aman untuk kulit sensitif.",
+  tips:"Kadar 2–5%, efektif dipadukan dengan niacinamide." },
+
+  { nama:"Panthenol", sub:"Pro-vitamin B5", kategori:["Sensitif","Hidrasi"],
+  level:"Rendah", ringkas:"Menenangkan kulit yang sedang rewel.",
+  mekanisme:"Meningkatkan kelembapan dan mendukung proses penyembuhan lapisan kulit.",
+  manfaat:"Meredakan kemerahan, gatal, dan rasa perih.",
+  efek:"Sangat jarang menimbulkan reaksi.",
+  tips:"Aman dipakai sesering yang dibutuhkan, termasuk setelah eksfoliasi." },
+
+  { nama:"Peptide", sub:"Rantai asam amino", kategori:["Anti-aging"],
+  level:"Rendah", ringkas:"Sinyal lembut untuk kulit yang lebih padat.",
+  mekanisme:"Memberi sinyal pada sel untuk membentuk kolagen dan elastin.",
+  manfaat:"Menjaga kekenyalan, memperhalus garis halus.",
+  efek:"Risiko iritasi rendah, tetapi hasilnya bertahap.",
+  tips:"Gunakan konsisten 8–12 minggu; bisa dipadu vitamin C." }
+];
+
+/* ================= RENDER ================= */
+const grid = document.getElementById("grid");
+const searchInput = document.getElementById("searchInput");
+const filterBtns = document.getElementById("filterBtns");
+const emptyState = document.getElementById("emptyState");
+
+let currentFilter = "Semua";
+let currentSearch = "";
+
+const kategoriList = ["Semua","Mencerahkan","Jerawat","Anti-aging","Hidrasi","Eksfoliasi","Sensitif"];
+
+kategoriList.forEach(k => {
+  const b = document.createElement("button");
+  b.className = "filter-btn" + (k === "Semua" ? " active" : "");
+  b.textContent = k;
+  b.dataset.filter = k;
+  b.addEventListener("click", () => {
+  currentFilter = k;
+  document.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  render();
+  });
+  filterBtns.appendChild(b);
+});
+
+function render(){
+  const q = currentSearch.toLowerCase().trim();
+  const hasil = dataBahan.filter(b => {
+  const cocokFilter = currentFilter === "Semua" || b.kategori.includes(currentFilter);
+  const cocokCari = !q ||
+  b.nama.toLowerCase().includes(q) ||
+  b.sub.toLowerCase().includes(q) ||
+  b.kategori.join(" ").toLowerCase().includes(q) ||
+  b.ringkas.toLowerCase().includes(q);
+  return cocokFilter && cocokCari;
+  });
+
+  grid.innerHTML = "";
+  if (hasil.length === 0){
+  emptyState.style.display = "block";
+  return;
+  }
+  emptyState.style.display = "none";
+
+  hasil.forEach(b => {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.innerHTML =
+  '<h3>' + b.nama + '</h3>' +
+  '<div class="sub">' + b.sub + '</div>' +
+  '<p>' + b.ringkas + '</p>' +
+  '<div class="tags">' + b.kategori.map(k => '<span class="tag">' + k + '</span>').join("") + '</div>' +
+  '<div class="level"><span class="dot ' + b.level.toLowerCase() + '"></span>Risiko iritasi: ' + b.level + '</div>';
+  card.addEventListener("click", () => bukaDetail(b));
+  grid.appendChild(card);
+  });
+}
+
+searchInput.addEventListener("input", e => {
+  currentSearch = e.target.value;
+  render();
+});
+
+/* ================= MODAL ================= */
+const modal = document.getElementById("modal");
+const modalContent = document.getElementById("modalContent");
+const modalClose = document.getElementById("modalClose");
+
+function bukaDetail(b){
+  modalContent.innerHTML =
+  '<h2>' + b.nama + '</h2>' +
+  '<div class="sub">' + b.sub + ' · Risiko iritasi: ' + b.level + '</div>' +
+  '<h4>Mekanisme kerja</h4><p>' + b.mekanisme + '</p>' +
+  '<h4>Manfaat</h4><p>' + b.manfaat + '</p>' +
+  '<h4>Efek samping</h4><p>' + b.efek + '</p>' +
+  '<h4>Tips pemakaian</h4><p>' + b.tips + '</p>';
+  modal.classList.add("open");
+}
+
+modalClose.addEventListener("click", () => modal.classList.remove("open"));
+modal.addEventListener("click", e => {
+  if (e.target === modal) modal.classList.remove("open");
+});
+
+/* ================= FOOTER FILTER ================= */
+document.querySelectorAll(".foot-filter").forEach(btn => {
+  btn.addEventListener("click", () => {
+  const f = btn.dataset.filter;
+  currentFilter = f;
+  currentSearch = "";
+  searchInput.value = "";
+  document.querySelectorAll(".filter-btn").forEach(x => {
+  x.classList.toggle("active", x.dataset.filter === f);
+  });
+  render();
+  window.scrollTo({ top: document.querySelector(".toolbar").offsetTop - 90, behavior: "smooth" });
+  });
+});
+
+/* ================= CHATBOT ================= */
+const chatToggle = document.getElementById("chatToggle");
+const chatPanel = document.getElementById("chatPanel");
+const chatBody = document.getElementById("chatBody");
+const chatChips = document.getElementById("chatChips");
+const chatInput = document.getElementById("chatInput");
+const chatSend = document.getElementById("chatSend");
+
+const quickChips = [
+  "Bahan untuk jerawat",
+  "Retinol untuk pemula",
+  "Urutan skincare pagi",
+  "Bedanya AHA dan BHA"
+];
+
+quickChips.forEach(c => {
+  const chip = document.createElement("button");
+  chip.className = "chip";
+  chip.textContent = c;
+  chip.addEventListener("click", () => kirimPesan(c));
+  chatChips.appendChild(chip);
+});
+
+function tambahPesan(teks, dari){
+  const div = document.createElement("div");
+  div.className = "msg " + dari;
+  div.textContent = teks;
+  chatBody.appendChild(div);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+function cariBahan(kata){
+  return dataBahan.find(b => b.nama.toLowerCase().includes(kata));
+}
+
+function jawab(teks){
+  const t = teks.toLowerCase();
+
+  if (/^(halo|hai|hi|hello|pagi|siang|sore|malam)/.test(t))
+  return "Halo! Saya asisten Ingrediently. Tanyakan bahan aktif tertentu, keluhan kulit, atau urutan pemakaiannya.";
+
+  if (t.includes("jerawat"))
+  return "Untuk jerawat, bahan yang paling sering jadi andalan: Salicylic Acid (pori tersumbat), Benzoyl Peroxide (jerawat meradang), Azelaic Acid (jerawat + bekas), dan Niacinamide (kontrol minyak). Mulai satu bahan dulu, beri waktu 4–6 minggu.";
+
+  if (t.includes("retinol"))
+  return "Retinol: pakai malam hari, mulai 2× seminggu dengan kadar rendah, aplikasikan setelah pelembap (metode sandwich) untuk mengurangi purging. Wajib sunscreen pagi. Hindari digabung benzoyl peroxide.";
+
+  if (t.includes("pagi") || t.includes("urutan") || t.includes("rutin"))
+  return "Urutan pagi: cleanser → toner/hydrating → vitamin C → pelembap → sunscreen. Malam: cleanser → eksfoliator/retinol (bergantian) → pelembap/ceramide.";
+
+  if (t.includes("aha") && t.includes("bha"))
+  return "AHA (glycolic, lactic) larut air—bekerja di permukaan, cocok untuk kusam dan bercak. BHA (salicylic) larut minyak—masuk ke pori, cocok untuk komedo dan jerawat. Jangan dipakai bersamaan di hari yang sama.";
+
+  if (t.includes("sensitif"))
+  return "Untuk kulit sensitif: Ceramide, Panthenol, Azelaic Acid, dan Hyaluronic Acid adalah pilihan paling lembut. Hindari alkohol kadar tinggi dan eksfoliasi berlebihan.";
+
+  if (t.includes("cerah") || t.includes("bekas"))
+  return "Untuk mencerahkan dan memudarkan bekas: Niacinamide, Vitamin C, Tranexamic Acid, dan Azelaic Acid. Kombinasi niacinamide + tranexamic acid cukup efektif untuk bekas kehitaman.";
+
+  if (t.includes("sunscreen") || t.includes("spf"))
+  return "Sunscreen adalah langkah wajib, terutama jika memakai retinol atau eksfoliator. Pilih SPF 30–50 PA+++, aplikasikan 2 jari penuh, ulangi tiap 3–4 jam di luar ruangan.";
+
+  if (t.includes("terima kasih") || t.includes("makasih"))
+  return "Dengan senang hati. Kulit yang dirawat dengan pemahaman akan membalasnya dengan tenang.";
+
+  const kataKunci = ["niacinamide","salicylic","glycolic","vitamin c","hyaluronic","azelaic","benzoyl","ceramide","tranexamic","panthenol","peptide"];
+  for (const k of kataKunci){
+  if (t.includes(k)){
+  const b = cariBahan(k);
+  if (b) return b.nama + ": " + b.ringkas + " " + b.tips;
+  }
+  }
+
+  return "Saya belum menemukan jawaban spesifik untuk itu. Coba sebutkan nama bahan (misalnya niacinamide) atau keluhan kulit (jerawat, kusam, sensitif).";
+}
+
+function kirimPesan(teks){
+  const isi = (teks || chatInput.value).trim();
+  if (!isi) return;
+  tambahPesan(isi, "user");
+  chatInput.value = "";
+  setTimeout(() => tambahPesan(jawab(isi), "bot"), 320);
+}
+
+chatToggle.addEventListener("click", () => {
+  chatPanel.classList.toggle("open");
+  if (chatPanel.classList.contains("open") && chatBody.children.length === 0){
+  tambahPesan("Selamat datang di Ingrediently. Ada bahan aktif yang ingin Anda pahami hari ini?", "bot");
+  }
+});
+
+chatSend.addEventListener("click", () => kirimPesan());
+chatInput.addEventListener("keydown", e => {
+  if (e.key === "Enter") kirimPesan();
+});
+
+/* ================= INIT ================= */
+render();
+</script>
+</body>
+</html>
